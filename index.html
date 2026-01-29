@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>⚡ DEV TASK MANAGER - Ultimate Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Rajdhani', sans-serif;
+        background: #0a0e27;
+        color: #fff;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      .orbitron {
+        font-family: 'Orbitron', sans-serif;
+      }
+
+      @keyframes matrix {
+        0% { transform: translateY(-100%); opacity: 0; }
+        50% { opacity: 1; }
+        100% { transform: translateY(100vh); opacity: 0; }
+      }
+
+      @keyframes neonPulse {
+        0%, 100% { 
+          text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff, 0 0 30px #00ffff, 0 0 40px #00ffff;
+        }
+        50% { 
+          text-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff, 0 0 15px #00ffff, 0 0 20px #00ffff;
+        }
+      }
+
+      @keyframes glowPulse {
+        0%, 100% { 
+          box-shadow: 0 0 20px rgba(0, 255, 255, 0.5), 0 0 40px rgba(0, 255, 255, 0.3), inset 0 0 20px rgba(0, 255, 255, 0.1);
+        }
+        50% { 
+          box-shadow: 0 0 30px rgba(0, 255, 255, 0.8), 0 0 60px rgba(0, 255, 255, 0.5), inset 0 0 30px rgba(0, 255, 255, 0.2);
+        }
+      }
+
+      @keyframes slideInRight {
+        from { transform: translateX(100px); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+      }
+
+      @keyframes slideInLeft {
+        from { transform: translateX(-100px); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+      }
+
+      @keyframes fadeInUp {
+        from { transform: translateY(30px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+      }
+
+      @keyframes scaleIn {
+        from { transform: scale(0.8); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+      }
+
+      @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+      }
+
+      @keyframes rotate {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+
+      @keyframes scanline {
+        0% { transform: translateY(-100%); }
+        100% { transform: translateY(100%); }
+      }
+
+      .matrix-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.03;
+      }
+
+      .matrix-column {
+        position: absolute;
+        top: -100%;
+        font-family: 'Courier New', monospace;
+        font-size: 20px;
+        color: #00ffff;
+        animation: matrix linear infinite;
+      }
+
+      .scanline {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(to bottom, transparent, #00ffff, transparent);
+        animation: scanline 8s linear infinite;
+        pointer-events: none;
+        z-index: 9999;
+        opacity: 0.3;
+      }
+
+      .neon-text {
+        animation: neonPulse 2s ease-in-out infinite;
+      }
+
+      .glow-box {
+        animation: glowPulse 3s ease-in-out infinite;
+      }
+
+      .cyber-border {
+        position: relative;
+        border: 2px solid #00ffff;
+        background: rgba(10, 14, 39, 0.95);
+      }
+
+      .cyber-border::before {
+        content: '';
+        position: absolute;
+        top: -4px;
+        left: -4px;
+        right: -4px;
+        bottom: -4px;
+        background: linear-gradient(45deg, #00ffff, #ff00ff, #ffff00, #00ffff);
+        border-radius: inherit;
+        z-index: -1;
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+
+      .cyber-border:hover::before {
+        opacity: 0.5;
+        animation: rotate 3s linear infinite;
+      }
+
+      .task-card {
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .task-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.3), transparent);
+        transition: left 0.5s;
+      }
+
+      .task-card:hover::before {
+        left: 100%;
+      }
+
+      .task-card:hover {
+        transform: translateX(10px) scale(1.02);
+      }
+
+      .app-icon-3d {
+        transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        position: relative;
+      }
+
+      .app-icon-3d:hover {
+        transform: scale(1.2) rotateY(15deg);
+      }
+
+      .app-icon-3d.selected {
+        animation: float 2s ease-in-out infinite;
+      }
+
+      .glass-effect {
+        background: rgba(10, 14, 39, 0.7);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(0, 255, 255, 0.2);
+      }
+
+      .neon-input:focus {
+        outline: none;
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+        border-color: #00ffff;
+      }
+
+      .slide-in-right { animation: slideInRight 0.5s ease-out; }
+      .slide-in-left { animation: slideInLeft 0.5s ease-out; }
+      .fade-in-up { animation: fadeInUp 0.5s ease-out; }
+      .scale-in { animation: scaleIn 0.5s ease-out; }
+
+      .grid-bg {
+        background-image: 
+          linear-gradient(rgba(0, 255, 255, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 255, 255, 0.05) 1px, transparent 1px);
+        background-size: 50px 50px;
+        background-position: -1px -1px;
+      }
+
+      .priority-critical { border-left: 4px solid #ff0066; }
+      .priority-high { border-left: 4px solid #ff6600; }
+      .priority-medium { border-left: 4px solid #ffff00; }
+      .priority-low { border-left: 4px solid #00ff00; }
+
+      .stat-card {
+        transition: all 0.3s ease;
+      }
+
+      .stat-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .progress-bar {
+        transition: width 1s ease-out;
+      }
+
+      scrollbar-width: thin;
+      scrollbar-color: #00ffff #0a0e27;
+
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: #0a0e27;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: linear-gradient(to bottom, #00ffff, #ff00ff);
+        border-radius: 5px;
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(to bottom, #00ffff, #ff00ff);
+        box-shadow: 0 0 10px #00ffff;
+      }
+
+      .timer-circle {
+        stroke-dasharray: 283;
+        stroke-dashoffset: 0;
+        transition: stroke-dashoffset 1s linear;
+      }
+
+      .particle {
+        position: fixed;
+        width: 4px;
+        height: 4px;
+        background: #00ffff;
+        border-radius: 50%;
+        pointer-events: none;
+        animation: particleFloat 3s ease-out forwards;
+        z-index: 9999;
+      }
+
+      @keyframes particleFloat {
+        to {
+          transform: translateY(-100vh) scale(0);
+          opacity: 0;
+        }
+      }
+
+      .focus-mode {
+        background: #000;
+      }
+
+      .focus-mode .glass-effect {
+        background: rgba(0, 0, 0, 0.9);
+      }
+
+      @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        75% { transform: translateX(5px); }
+      }
+
+      .shake {
+        animation: shake 0.3s ease-in-out;
+      }
+    </style>
+  </head>
+  <body class="grid-bg">
+    <div class="scanline"></div>
+    <div class="matrix-bg" id="matrix"></div>
+    <div id="root"></div>
+    <script>
+      for (let i = 0; i < 20; i++) {
+        const column = document.createElement('div');
+        column.className = 'matrix-column';
+        column.style.left = Math.random() * 100 + '%';
+        column.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        column.style.animationDelay = Math.random() * 5 + 's';
+        column.textContent = '01'.repeat(50);
+        document.getElementById('matrix').appendChild(column);
+      }
+    </script>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
